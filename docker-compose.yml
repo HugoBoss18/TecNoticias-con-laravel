@@ -1,0 +1,37 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      args:
+        UID: 1000
+        GID: 1000
+    container_name: tecnoticias_app
+    ports:
+      - "8080:80"
+    volumes:
+      - ./app:/var/www/app
+      - ./data/imagenes_noticias:/var/www/app/public/imagenes_noticias
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:10.4          # misma versión que producción (10.4.24)
+    container_name: tecnoticias_db
+    environment:
+      MARIADB_ROOT_PASSWORD: root_local_2026
+      MARIADB_DATABASE: tecno
+      MARIADB_USER: tecno
+      MARIADB_PASSWORD: tecno_local_2026
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./data/sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MARIADB_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  db_data:
