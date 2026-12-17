@@ -31,6 +31,26 @@ class Noticia extends Model
         return $query->where('habilitada', 1);
     }
 
+    // Misma lógica del sistema actual: "desde" solo = día exacto, ambos = rango, "hasta" solo = límite
+    public function scopeBuscar(Builder $query, ?string $texto, ?string $desde, ?string $hasta): Builder
+    {
+        if (filled($texto)) {
+            $like = '%' . addcslashes($texto, '%_\\') . '%';
+            $query->where(fn (Builder $q) => $q->where('titulo', 'like', $like)
+                ->orWhere('introduccion', 'like', $like));
+        }
+
+        if ($desde && ! $hasta) {
+            $query->where('fecha', $desde);
+        } elseif ($desde && $hasta) {
+            $query->whereBetween('fecha', [$desde, $hasta]);
+        } elseif (! $desde && $hasta) {
+            $query->where('fecha', '<=', $hasta);
+        }
+
+        return $query;
+    }
+
     public function anterior(): ?self
     {
         return self::publicadas()

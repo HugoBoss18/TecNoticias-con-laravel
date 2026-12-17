@@ -8,3 +8,4 @@ Route::get('/', function () {
 
 // Portal público: conserva la URL original tecnoticias.php?idn=
 Route::get('/tecnoticias.php', [\App\Http\Controllers\PortalController::class, 'index'])->name('portal');
+Route::get('/portal/buscar', [\App\Http\Controllers\PortalController::class, 'buscar'])->name('portal.buscar');
