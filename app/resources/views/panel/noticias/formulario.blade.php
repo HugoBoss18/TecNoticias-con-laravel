@@ -6,8 +6,14 @@
     <script src="{{ asset('assets/vendor/tinymce/tinymce.min.js') }}"></script>
 @endpush
 
+@push('estilos')
+    <link rel="stylesheet" href="{{ asset('assets/vendor/fancybox/fancybox.css') }}" />
+@endpush
+
 @push('scripts')
+    <script src="{{ asset('assets/vendor/fancybox/fancybox.umd.js') }}"></script>
     <script src="{{ asset('assets/js/publicador.js') }}"></script>
+    <script src="{{ asset('assets/js/imagenes.js') }}"></script>
 @endpush
 
 @php($textoCancelar = $modo === 'editar' ? 'Eliminar Definitivamente' : 'Cancelar Publicación')
@@ -19,6 +25,7 @@
          data-modo="{{ $modo }}"
          data-url-base="{{ url('noticias') }}"
          data-url-panel="{{ route('panel') }}"
+         data-url-fotos="{{ url('fotos') }}"
          data-url-defaults="{{ route('preferencias.creditos') }}"
          data-def-edicion="{{ $usuario->editor }}"
          data-def-redaccion="{{ $usuario->redactor }}"
@@ -69,12 +76,31 @@
             </div>
         </div>
 
-        {{-- ========== PASO 2: IMÁGENES (se completa en la parte 2) ========== --}}
+        {{-- ========== PASO 2: IMÁGENES ========== --}}
         <div id="paso2" class="paso-contenido" style="display: none;">
-            <div style="text-align: center; padding: 40px; border: 2px dashed var(--border-color); border-radius: 8px; color: var(--text-muted);">
-                <p style="font-weight: 600;">La subida de imágenes se agrega en la siguiente entrega.</p>
+            <div id="zona_subida" class="upload-zone">
+                <input type="file" id="archivos" multiple accept="image/jpeg,image/png,image/gif" hidden>
+                <div class="upload-content">
+                    <h3>Seleccionar Imágenes</h3>
+                    <p>Arrastra y suelta tus imágenes aquí</p>
+                    <span>Archivos permitidos: JPG / PNG / GIF (máx. 10 MB cada una)</span>
+                    <br>
+                    <button type="button" class="btn-primary upload-select-btn" id="btn_elegir">Elegir imágenes</button>
+                </div>
+            </div>
+
+            <div id="preview-container"></div>
+
+            <button type="button" class="btn-primary upload-server-btn" id="btn_subir">Subir al Servidor</button>
+
+            <div style="text-align: center; margin-top: 15px;">
+                <span id="estatus_subida" style="color: var(--primary); font-weight: 600;"></span>
+                <img id="cargando" src="{{ asset('assets/img/loadi.gif') }}" style="display: none; width: 30px; vertical-align: middle;" alt="" />
+            </div>
+
+            <div id="fotos_album" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; margin-top: 30px;">
                 @if ($noticia->exists)
-                    <p>Esta noticia tiene {{ $noticia->fotos->count() }} foto(s) registradas.</p>
+                    @include('panel.noticias.partials.fotos', ['fotos' => $noticia->fotos])
                 @endif
             </div>
 

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\FotoController;
 use App\Http\Controllers\NoticiaController;
 use App\Http\Controllers\PanelController;
 use App\Http\Controllers\PasswordController;
@@ -33,6 +34,11 @@ Route::middleware(['auth', ExigirCambioPassword::class])->group(function () {
     Route::get('/noticias/{noticia}/vista-previa', [NoticiaController::class, 'vistaPrevia'])->name('noticias.vista-previa');
     Route::post('/noticias/{noticia}/publicar', [NoticiaController::class, 'publicar'])->name('noticias.publicar');
     Route::delete('/noticias/{noticia}', [NoticiaController::class, 'destroy'])->name('noticias.destroy');
+
+    // Imágenes
+    Route::post('/noticias/{noticia}/fotos', [FotoController::class, 'store'])->name('fotos.store');
+    Route::put('/fotos/{foto}', [FotoController::class, 'update'])->name('fotos.update');
+    Route::delete('/fotos/{foto}', [FotoController::class, 'destroy'])->name('fotos.destroy');
 
     Route::put('/preferencias/creditos', [PreferenciasController::class, 'creditos'])->name('preferencias.creditos');
 

@@ -94,6 +94,8 @@ class NoticiaController extends Controller
     // Paso 4: vista previa generada en el servidor, con el contenido filtrado
     public function vistaPrevia(Noticia $noticia): JsonResponse
     {
+        $noticia->load('fotos');
+
         return response()->json([
             'html' => view('panel.noticias.vista-previa', [
                 'noticia'   => $noticia,

@@ -110,6 +110,7 @@ $(function () {
             .done(function (r) {
                 if (!id) {
                     id = r.id;
+                    $p.data("id", id);
                     // La URL pasa a la de edición, por si recargan la página
                     history.replaceState(null, "", base + "/" + id + "/editar");
                 }

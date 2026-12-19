@@ -27,6 +27,11 @@ class Foto extends Model
         return asset('imagenes_noticias/' . $this->archivo());
     }
 
+    public function urlMiniatura(): string
+    {
+        return asset('imagenes_noticias/thumbnails/' . $this->archivo());
+    }
+
     // Borra el original y las dos miniaturas legacy (si existen)
     public function borrarArchivos(): void
     {
