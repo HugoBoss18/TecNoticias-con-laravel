@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('titulo', 'Administrador') - Plataforma de Tec Noticias</title>
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}" />
     <link rel="icon" type="image/png" href="{{ asset('assets/img/teclogo76.webp') }}" />
@@ -30,6 +31,7 @@
 
             <nav class="topbar-nav">
                 <a href="{{ route('panel') }}" class="nav-link {{ request()->routeIs('panel') ? 'active' : '' }}">Inicio</a>
+                <a href="{{ route('noticias.crear') }}" class="nav-link {{ request()->routeIs('noticias.*') ? 'active' : '' }}">Publicar</a>
                 <a href="{{ route('portal') }}" target="_blank" class="nav-link">Portal</a>
 
                 <form id="form-logout" method="POST" action="{{ route('logout') }}" style="display: inline;">
@@ -56,6 +58,8 @@
         <p>Plataforma Tec Noticias v2.0 &mdash; Instituto Tecnológico de La Laguna</p>
     </footer>
 
+    {{-- Librerías que admin.js necesita antes de cargarse (p. ej. TinyMCE) --}}
+    @stack('scripts_previos')
     <script src="{{ asset('assets/vendor/jquery/jquery-4.0.0.min.js') }}"></script>
     <script src="{{ asset('assets/js/admin.js') }}"></script>
     @stack('scripts')

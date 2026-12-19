@@ -26,4 +26,20 @@ class Foto extends Model
     {
         return asset('imagenes_noticias/' . $this->archivo());
     }
+
+    // Borra el original y las dos miniaturas legacy (si existen)
+    public function borrarArchivos(): void
+    {
+        // La extensión viene de la base; se valida por si hay datos raros
+        if (! preg_match('/^[a-z0-9]{2,5}$/i', (string) $this->ext)) {
+            return;
+        }
+
+        foreach (['', 'thumbnails/', 'thumbnails_190x80/'] as $carpeta) {
+            $ruta = public_path('imagenes_noticias/' . $carpeta . $this->archivo());
+            if (is_file($ruta)) {
+                @unlink($ruta);
+            }
+        }
+    }
 }
