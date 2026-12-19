@@ -20,6 +20,7 @@ Route::middleware('guest')->group(function () {
 // ---------- Panel (requiere sesión) ----------
 Route::middleware(['auth', ExigirCambioPassword::class])->group(function () {
     Route::get('/', [PanelController::class, 'index'])->name('panel');
+    Route::get('/panel/buscar', [PanelController::class, 'buscar'])->name('panel.buscar');
 
     Route::get('/cambiar-password', [PasswordController::class, 'editar'])->name('password.editar');
     Route::put('/cambiar-password', [PasswordController::class, 'actualizar'])->name('password.actualizar');

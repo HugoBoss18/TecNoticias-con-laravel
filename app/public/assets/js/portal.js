@@ -107,7 +107,7 @@ $(function () {
     }
 
     function buscar() {
-        estado.texto = $.trim($("#buscar_texto").val());
+        estado.texto = String($("#buscar_texto").val() || "").trim();
         estado.desde = $("#buscar_desde").val();
         estado.hasta = $("#buscar_hasta").val();
         cargar(true);
