@@ -76,7 +76,7 @@
 
     <main class="main-container @yield('clase_main')">
         @if (session('status'))
-            <div style="background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; padding: 12px 15px; border-radius: 6px; margin-bottom: 20px; font-weight: 500;">
+            <div id="aviso-flash" role="status" title="Clic para cerrar" style="background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; padding: 12px 15px; border-radius: 6px; margin-bottom: 20px; font-weight: 500;">
                 {{ session('status') }}
             </div>
         @endif
@@ -103,5 +103,32 @@
         });
     </script>
     @stack('scripts')
+
+    <script>
+        // Aviso de "se publicó / se guardó": desaparece solo a los 5 segundos o al hacer clic
+        (function () {
+            var aviso = document.getElementById("aviso-flash");
+            if (!aviso) return;
+            aviso.style.cursor = "pointer";
+            aviso.style.transition = "opacity .5s ease, max-height .5s ease, margin .5s ease, padding .5s ease";
+            aviso.style.overflow = "hidden";
+            aviso.style.maxHeight = aviso.scrollHeight + "px";
+
+            function ocultar() {
+                aviso.style.opacity = "0";
+                aviso.style.maxHeight = "0";
+                aviso.style.marginBottom = "0";
+                aviso.style.paddingTop = "0";
+                aviso.style.paddingBottom = "0";
+                setTimeout(function () { aviso.remove(); }, 550);
+            }
+
+            var temporizador = setTimeout(ocultar, 5000);
+            aviso.addEventListener("click", function () {
+                clearTimeout(temporizador);
+                ocultar();
+            });
+        })();
+    </script>
 </body>
 </html>
