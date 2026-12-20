@@ -24,6 +24,7 @@ Route::middleware('guest')->group(function () {
 Route::middleware(['auth', ExigirCambioPassword::class])->group(function () {
     Route::get('/', [PanelController::class, 'index'])->name('panel');
     Route::get('/panel/buscar', [PanelController::class, 'buscar'])->name('panel.buscar');
+    Route::view('/acerca.php', 'panel.acerca')->name('acerca');
 
     // Publicador
     Route::get('/publicar.php', [NoticiaController::class, 'crear'])->name('noticias.crear');

@@ -32,6 +32,7 @@
             <nav class="topbar-nav">
                 <a href="{{ route('panel') }}" class="nav-link {{ request()->routeIs('panel') ? 'active' : '' }}">Inicio</a>
                 <a href="{{ route('noticias.crear') }}" class="nav-link {{ request()->routeIs('noticias.*') ? 'active' : '' }}">Publicar</a>
+                <a href="{{ route('acerca') }}" class="nav-link {{ request()->routeIs('acerca') ? 'active' : '' }}">Acerca</a>
                 <a href="{{ route('portal') }}" target="_blank" class="nav-link">Portal</a>
 
                 <form id="form-logout" method="POST" action="{{ route('logout') }}" style="display: inline;">
