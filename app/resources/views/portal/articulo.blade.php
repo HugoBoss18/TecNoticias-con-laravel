@@ -12,6 +12,10 @@
 
         <div class="article-meta">
             <span>Publicado el {{ $noticia->fechaLarga() }}</span>
+            @auth
+                <a href="{{ route('noticias.editar', $noticia->id_noticia) }}"
+                   style="color: var(--primary); font-weight: bold; text-decoration: none; font-size: 1rem;">Editar Noticia</a>
+            @endauth
         </div>
 
         {{-- Contenido ya filtrado por LimpiadorHtml --}}
