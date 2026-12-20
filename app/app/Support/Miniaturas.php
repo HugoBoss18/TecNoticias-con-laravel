@@ -30,6 +30,7 @@ class Miniaturas
             'jpg'   => @imagecreatefromjpeg($origen),
             'png'   => @imagecreatefrompng($origen),
             'gif'   => @imagecreatefromgif($origen),
+            'webp'  => @imagecreatefromwebp($origen),
             default => false,
         };
 
@@ -60,8 +61,8 @@ class Miniaturas
 
         $miniatura = imagecreatetruecolor($w, $h);
 
-        // Conserva la transparencia de PNG y GIF
-        if ($ext === 'png' || $ext === 'gif') {
+        // Conserva la transparencia de PNG, GIF y WEBP
+        if ($ext === 'png' || $ext === 'gif' || $ext === 'webp') {
             imagealphablending($miniatura, false);
             imagesavealpha($miniatura, true);
             $transparente = imagecolorallocatealpha($miniatura, 0, 0, 0, 127);
@@ -73,7 +74,8 @@ class Miniaturas
         $ok = match ($ext) {
             'jpg' => imagejpeg($miniatura, $destino, 80),
             'png' => imagepng($miniatura, $destino, 8),
-            'gif' => imagegif($miniatura, $destino),
+            'gif'  => imagegif($miniatura, $destino),
+            'webp' => imagewebp($miniatura, $destino, 85),
         };
 
         if (! $ok) {

@@ -176,11 +176,18 @@ $(function() {
     // ----------------------------------------------------
     if ($("#btn-logout").length > 0) {
         $("#btn-logout").on("click", function(e) {
-            e.preventDefault(); 
-            var urlDestino = $(this).attr("href"); 
-            
+            e.preventDefault();
+            var urlDestino = $(this).attr("href");
+            // Laravel: si el enlace trae data-form, se envía ese formulario POST (con CSRF)
+            var idFormulario = $(this).attr("data-form");
+
             confirmarAccion("¿Esta seguro de que desea cerrar la sesion?", function() {
-                window.location.href = urlDestino;
+                var formulario = idFormulario ? document.getElementById(idFormulario) : null;
+                if (formulario) {
+                    formulario.submit();
+                } else {
+                    window.location.href = urlDestino;
+                }
             });
         });
     }

@@ -1,7 +1,7 @@
 @extends('portal.layout')
 
 @section('contenido')
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px;">
         <h2 class="serif-title" style="font-size: 1.8rem; margin: 0;">Últimas Publicaciones</h2>
         @auth
             <a href="{{ route('panel') }}" class="btn-primary" style="text-decoration: none; font-size: 0.85rem; height: 36px; display: inline-flex; align-items: center;">Ir al Panel Admin</a>

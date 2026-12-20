@@ -26,18 +26,14 @@ Route::middleware(['auth', ExigirCambioPassword::class])->group(function () {
     Route::get('/panel/buscar', [PanelController::class, 'buscar'])->name('panel.buscar');
     Route::view('/acerca.php', 'panel.acerca')->name('acerca');
 
-    // Publicador
+    // Publicador de una sola pantalla
     Route::get('/publicar.php', [NoticiaController::class, 'crear'])->name('noticias.crear');
     Route::get('/noticias/{noticia}/editar', [NoticiaController::class, 'editar'])->name('noticias.editar');
-    Route::post('/noticias', [NoticiaController::class, 'store'])->name('noticias.store');
-    Route::put('/noticias/{noticia}', [NoticiaController::class, 'update'])->name('noticias.update');
-    Route::put('/noticias/{noticia}/creditos', [NoticiaController::class, 'creditos'])->name('noticias.creditos');
-    Route::get('/noticias/{noticia}/vista-previa', [NoticiaController::class, 'vistaPrevia'])->name('noticias.vista-previa');
-    Route::post('/noticias/{noticia}/publicar', [NoticiaController::class, 'publicar'])->name('noticias.publicar');
+    Route::post('/noticias/previsualizar', [NoticiaController::class, 'previsualizar'])->name('noticias.previsualizar');
+    Route::post('/noticias/guardar', [NoticiaController::class, 'guardar'])->name('noticias.guardar');
     Route::delete('/noticias/{noticia}', [NoticiaController::class, 'destroy'])->name('noticias.destroy');
 
-    // Imágenes
-    Route::post('/noticias/{noticia}/fotos', [FotoController::class, 'store'])->name('fotos.store');
+    // Fotos ya guardadas
     Route::put('/fotos/{foto}', [FotoController::class, 'update'])->name('fotos.update');
     Route::delete('/fotos/{foto}', [FotoController::class, 'destroy'])->name('fotos.destroy');
 

@@ -13,7 +13,8 @@ body { background-color: #f8fafc; transition: background-color 0.3s; }
 .public-search-bar input { padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-family: inherit; transition: background-color 0.3s, color 0.3s; }
 .public-search-bar input[type="date"] { color-scheme: light; background-color: #fff; color: #111827; }
 
-.news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; }
+/* min(): en pantallas de menos de 340 px la tarjeta no se sale del ancho */
+.news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 30px; }
 .news-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); transition: transform 0.2s, background-color 0.3s, border-color 0.3s; text-decoration: none; display: flex; flex-direction: column; border: 1px solid transparent; }
 .news-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
 .news-card-img { width: 100%; height: 200px; object-fit: cover; background-color: #e2e8f0; transition: opacity 0.3s; }
@@ -24,9 +25,18 @@ body { background-color: #f8fafc; transition: background-color 0.3s; }
 
 .article-wrapper { background: white; border-radius: 12px; padding: 50px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); transition: background-color 0.3s; border: 1px solid transparent; }
 .article-title { font-family: 'Playfair Display', serif; font-size: 2.8rem; color: var(--primary); line-height: 1.2; margin-bottom: 15px; }
-.article-meta { color: var(--text-muted); font-size: 1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 25px; margin-bottom: 30px; display: flex; justify-content: space-between; transition: border-color 0.3s; }
-.article-body { font-size: 1.1rem; line-height: 1.8; color: #374151; transition: color 0.3s; }
+.article-meta { color: var(--text-muted); font-size: 1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 25px; margin-bottom: 30px; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; transition: border-color 0.3s; }
+.article-body { font-size: 1.1rem; line-height: 1.8; color: #374151; transition: color 0.3s; overflow-wrap: break-word; }
 .article-body img { max-width: 100%; height: auto; border-radius: 8px; margin: 20px 0; }
+/* Tablas y videos pegados en el editor: que no rompan el ancho en celular */
+.article-body table { display: block; max-width: 100%; overflow-x: auto; }
+.article-body iframe, .article-body video { max-width: 100%; }
+
+/* Noticia anterior / siguiente */
+.article-nav { display: flex; justify-content: space-between; margin-top: 50px; border-top: 1px solid #e2e8f0; padding-top: 30px; }
+.article-nav-prev { flex: 1; padding-right: 20px; }
+.article-nav-next { flex: 1; text-align: right; padding-left: 20px; }
+body.dark-mode .article-nav { border-top-color: var(--border-light); }
 .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 40px; }
 .gallery-item img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
 .credits-box { background: #f1f5f9; padding: 25px; border-radius: 8px; margin-top: 50px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; font-size: 0.9rem; transition: background-color 0.3s; border: 1px solid transparent; }
@@ -57,3 +67,17 @@ body.dark-mode .public-header .theme-selector option { background: #0f172a; colo
 .public-header .theme-selector option { background: var(--bg-input); color: var(--text-main); }
 
 @media (max-width: 768px) { .public-header .theme-selector { top: 15px; right: 15px; min-width: 120px; } }
+
+/* Celular: el selector de tema baja debajo del título para no encimarse con el logo */
+@media (max-width: 600px) {
+    .public-header { padding: 16px 12px; }
+    .public-header img { height: 80px; }
+    .public-header h1 { font-size: 1.8rem; }
+    .public-header .theme-selector { position: static; display: block; margin: 12px auto 0; }
+    .portal-container { margin: 24px auto; padding: 0 12px; }
+    .public-search-bar { padding: 16px; }
+    .article-wrapper { padding: 24px 16px; }
+    .article-title { font-size: 1.7rem; }
+    .article-nav { flex-direction: column; gap: 20px; }
+    .article-nav-prev, .article-nav-next { padding: 0; text-align: left; }
+}

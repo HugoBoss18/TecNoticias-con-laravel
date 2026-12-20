@@ -47,8 +47,8 @@
             <div><strong>Webmaster</strong> {{ $noticia->webmaster ?: 'N/A' }}</div>
         </div>
 
-        <div style="display: flex; justify-content: space-between; margin-top: 50px; border-top: 1px solid #e2e8f0; padding-top: 30px;">
-            <div style="flex: 1; padding-right: 20px;">
+        <div class="article-nav">
+            <div class="article-nav-prev">
                 @if ($anterior)
                     <a href="{{ route('portal', ['idn' => $anterior->id_noticia]) }}" style="text-decoration: none; display: block;">
                         <span style="color: var(--primary); font-weight: 600; font-size: 0.9rem; text-transform: uppercase;">&larr; Noticia Anterior</span><br>
@@ -56,7 +56,7 @@
                     </a>
                 @endif
             </div>
-            <div style="flex: 1; text-align: right; padding-left: 20px;">
+            <div class="article-nav-next">
                 @if ($siguiente)
                     <a href="{{ route('portal', ['idn' => $siguiente->id_noticia]) }}" style="text-decoration: none; display: block;">
                         <span style="color: var(--primary); font-weight: 600; font-size: 0.9rem; text-transform: uppercase;">Siguiente Noticia &rarr;</span><br>
