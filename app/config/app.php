@@ -54,6 +54,10 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    // Producción (XAMPP): la carpeta pública vive en htdocs/tec_noticias, fuera del núcleo.
+    // Si no se define, se usa la carpeta public/ normal (como en Docker).
+    'public_path' => env('APP_PUBLIC_PATH'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

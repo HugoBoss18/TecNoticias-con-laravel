@@ -1,0 +1,6 @@
+# Carpeta de imágenes de Tec Noticias: no listar archivos ni ejecutar scripts.
+# Copiar como: C:\xampp\htdocs\tec_noticias\imagenes_noticias\.htaccess
+Options -Indexes
+<FilesMatch "\.(php|php[0-9]|phtml|phar|pl|py|cgi|sh|asp|aspx|jsp)$">
+    Require all denied
+</FilesMatch>

@@ -1,3 +1,4 @@
 # Respaldos y fotos: nunca al repositorio (el respaldo trae contraseñas en claro)
 data/
 app/public/imagenes_noticias/
+dist/
