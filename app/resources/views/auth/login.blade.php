@@ -7,59 +7,73 @@
     <link rel="icon" type="image/png" href="{{ asset('assets/img/teclogo76.webp') }}" />
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}" />
 </head>
-<body>
+<body class="login-page">
 
-<div class="split-layout">
-    <div class="sidebar">
-        <div class="sidebar-content">
-            <div class="brand">
-                <div class="logo-placeholder" style="margin-bottom: 25px;">
-                    <img src="{{ asset('assets/img/teclogo180.webp') }}" alt="Logo ITL" style="max-width: 90px; filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.3));">
-                </div>
-                <h1 class="serif-title" style="color: white; font-size: 2.2rem; line-height: 1.2; margin-bottom: 15px;">Plataforma de<br>Tec Noticias</h1>
-                <p class="brand-subtitle" style="color: #93c5fd; font-size: 1.05rem; line-height: 1.5;">Accede al panel de administración para gestionar las noticias y novedades de tu institución.</p>
-            </div>
+<div class="login-layout">
+    <aside class="login-brand">
+        <div class="login-brand-content">
+            <img src="{{ asset('assets/img/teclogo180.webp') }}" alt="Logo del Instituto Tecnológico de La Laguna" class="login-logo" width="88" height="88">
+            <span class="eyebrow">Instituto Tecnológico de La Laguna</span>
+            <h1 class="login-title">Plataforma de<br>Tec Noticias</h1>
+            <p class="login-subtitle">Accede al panel de administración para gestionar las noticias y novedades de tu institución.</p>
+
+            <ul class="login-features">
+                <li>@include('partials.icono', ['n' => 'documento', 't' => 24]) Redacta y edita noticias</li>
+                <li>@include('partials.icono', ['n' => 'imagen', 't' => 24]) Administra galerías de imágenes</li>
+                <li>@include('partials.icono', ['n' => 'ojo', 't' => 24]) Revisa la vista previa antes de publicar</li>
+            </ul>
         </div>
-        <div class="sidebar-footer" style="color: #93c5fd; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+
+        <div class="login-brand-footer">
             <p>© {{ date('Y') }} Tecnológico Nacional de México | ITL.<br>Todos los derechos reservados.</p>
         </div>
-    </div>
+    </aside>
 
-    <div class="main-content">
+    <main class="login-main">
         <div class="theme-switcher-login">
-            <select id="theme-selector" class="theme-selector">
-                <option value="claro">☼ Claro</option>
-                <option value="oscuro">☾ Oscuro</option>
-                <option value="auto">⊞ Sistema</option>
-            </select>
+            <label class="theme-field">
+                <span class="sr-only">Tema de color</span>
+                <select id="theme-selector" class="theme-selector" aria-label="Selector de tema">
+                    <option value="claro">☼ Claro</option>
+                    <option value="oscuro">☾ Oscuro</option>
+                    <option value="auto">⊞ Sistema</option>
+                </select>
+            </label>
         </div>
 
         <div class="login-card">
-            <h2 class="serif-title" style="font-size: 1.8rem; margin-bottom: 10px;">Inicio de Sesión</h2>
-            <p class="subtitle" style="margin-bottom: 30px;">Ingresa tus credenciales de acceso para continuar.</p>
+            <h2 class="login-card-title">Inicio de Sesión</h2>
+            <p class="login-card-subtitle">Ingresa tus credenciales de acceso para continuar.</p>
 
             @if ($errors->any())
-                <div style="background-color: #fef2f2; color: #ef4444; border: 1px solid #fecaca; padding: 12px 15px; border-radius: 6px; margin-bottom: 20px; font-size: 0.9rem; font-weight: 500;">
-                    ERROR: {{ $errors->first() }}
+                <div class="alert alert-danger" role="alert">
+                    @include('partials.icono', ['n' => 'alerta'])
+                    <span><strong>ERROR:</strong> {{ $errors->first() }}</span>
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('login') }}">
+            <form method="POST" action="{{ route('login') }}" class="login-form">
                 @csrf
-                <div class="form-group">
+                <div class="field">
                     <label for="usuario">Usuario</label>
-                    <input type="text" name="usuario" id="usuario" value="{{ old('usuario') }}" placeholder="Escribe tu usuario" required autofocus autocomplete="username" />
+                    <div class="input-icon">
+                        @include('partials.icono', ['n' => 'usuario', 't' => 18])
+                        <input type="text" name="usuario" id="usuario" value="{{ old('usuario') }}" placeholder="Escribe tu usuario" required autofocus autocomplete="username" />
+                    </div>
                 </div>
 
-                <div class="form-group">
+                <div class="field">
                     <label for="password">Contraseña</label>
-                    <input type="password" name="password" id="password" placeholder="Escribe tu contraseña" required autocomplete="current-password" />
+                    <div class="input-icon">
+                        @include('partials.icono', ['n' => 'candado', 't' => 18])
+                        <input type="password" name="password" id="password" placeholder="Escribe tu contraseña" required autocomplete="current-password" />
+                    </div>
                 </div>
 
-                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px;">Entrar al Sistema ➔</button>
+                <button type="submit" class="btn-primary btn-block">Entrar al Sistema ➔</button>
             </form>
         </div>
-    </div>
+    </main>
 </div>
 
 <script src="{{ asset('assets/vendor/jquery/jquery-4.0.0.min.js') }}"></script>

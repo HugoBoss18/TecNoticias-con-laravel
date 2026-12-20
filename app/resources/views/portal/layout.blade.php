@@ -10,27 +10,42 @@
     <link rel="stylesheet" href="{{ asset('assets/css/portal.css') }}" />
     <link rel="icon" type="image/png" href="{{ asset('assets/img/teclogo76.webp') }}" />
 </head>
-<body>
+<body class="portal-page">
+
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
 
     <header class="public-header">
-        <a href="{{ route('portal') }}" style="text-decoration: none; display: inline-block;">
-            <img src="{{ asset('assets/img/teclogo180.webp') }}" alt="Logo ITL">
-            <h1>Tec Noticias</h1>
-        </a>
+        <div class="masthead">
+            <a href="{{ route('portal') }}" class="masthead-brand">
+                <img src="{{ asset('assets/img/teclogo180.webp') }}" alt="Logo del Instituto Tecnológico de La Laguna" width="56" height="56">
+                <span class="masthead-titles">
+                    <span class="masthead-title">Tec Noticias</span>
+                    <span class="masthead-sub">Instituto Tecnológico de La Laguna</span>
+                </span>
+            </a>
 
-        <select id="theme-selector" class="theme-selector">
-            <option value="claro">☼ Claro</option>
-            <option value="oscuro">☾ Oscuro</option>
-            <option value="auto">⊞ Sistema</option>
-        </select>
+            <div class="masthead-tools">
+                <label class="theme-field">
+                    <span class="sr-only">Tema de color</span>
+                    <select id="theme-selector" class="theme-selector" aria-label="Selector de tema">
+                        <option value="claro">☼ Claro</option>
+                        <option value="oscuro">☾ Oscuro</option>
+                        <option value="auto">⊞ Sistema</option>
+                    </select>
+                </label>
+            </div>
+        </div>
     </header>
 
-    <main class="portal-container">
+    <main id="contenido" class="portal-container" tabindex="-1">
         @yield('contenido')
     </main>
 
-    <footer style="text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.9rem;">
-        <p>© {{ date('Y') }} Tecnológico Nacional de México | Instituto Tecnológico de La Laguna.</p>
+    <footer class="public-footer">
+        <div class="public-footer-inner">
+            <img src="{{ asset('assets/img/teclogo76.webp') }}" alt="" width="36" height="36">
+            <p>© {{ date('Y') }} Tecnológico Nacional de México | Instituto Tecnológico de La Laguna.</p>
+        </div>
     </footer>
 
     <script src="{{ asset('assets/vendor/jquery/jquery-4.0.0.min.js') }}"></script>

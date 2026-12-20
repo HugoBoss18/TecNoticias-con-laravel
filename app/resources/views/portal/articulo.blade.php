@@ -5,18 +5,30 @@
 @section('contenido')
     @php($placeholder = asset('assets/img/placeholder.webp'))
 
-    <div class="article-wrapper">
-        <a href="{{ route('portal') }}" style="display:inline-block; margin-bottom:20px; color:var(--text-muted); text-decoration:none; font-weight:600;">← Volver a la portada</a>
+    <div class="article-shell">
+    <a href="{{ route('portal') }}" class="back-link">
+        @include('partials.icono', ['n' => 'izquierda', 't' => 18])
+        Volver a la portada
+    </a>
 
-        <h1 class="article-title">{{ $noticia->titulo }}</h1>
+    <article class="article-wrapper article-page">
+        <header class="article-header">
+            <span class="eyebrow">Tec Noticias</span>
+            <h1 class="article-title">{{ $noticia->titulo }}</h1>
 
-        <div class="article-meta">
-            <span>Publicado el {{ $noticia->fechaLarga() }}</span>
-            @auth
-                <a href="{{ route('noticias.editar', $noticia->id_noticia) }}"
-                   style="color: var(--primary); font-weight: bold; text-decoration: none; font-size: 1rem;">Editar Noticia</a>
-            @endauth
-        </div>
+            <div class="article-meta">
+                <span class="meta-item">
+                    @include('partials.icono', ['n' => 'calendario', 't' => 16])
+                    Publicado el {{ $noticia->fechaLarga() }}
+                </span>
+                @auth
+                    <a href="{{ route('noticias.editar', $noticia->id_noticia) }}" class="btn-secondary btn-sm article-edit">
+                        @include('partials.icono', ['n' => 'editar', 't' => 16])
+                        Editar Noticia
+                    </a>
+                @endauth
+            </div>
+        </header>
 
         {{-- Contenido ya filtrado por LimpiadorHtml --}}
         <div class="article-body">
@@ -24,46 +36,58 @@
         </div>
 
         @if ($noticia->fotos->isNotEmpty())
-            <h3 class="serif-title" style="margin-top: 50px; font-size: 1.5rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">Galería de Imágenes</h3>
-            <div class="gallery-grid">
-                @foreach ($noticia->fotos as $foto)
-                    <div class="gallery-item">
-                        <a href="{{ $foto->url() }}" data-fancybox="gallery" data-caption="{{ $foto->pie }}">
-                            <img src="{{ $foto->url() }}" loading="lazy" alt="{{ $foto->pie }}" title="{{ $foto->pie }}"
-                                 onerror="this.onerror=null; this.src='{{ $placeholder }}';" />
-                        </a>
-                        @if (filled($foto->pie))
-                            <p style="font-size: 0.8rem; color: #64748b; margin-top: 5px; text-align: center;">{{ $foto->pie }}</p>
-                        @endif
-                    </div>
-                @endforeach
-            </div>
+            <section aria-labelledby="titulo-galeria">
+                <h2 id="titulo-galeria" class="section-heading">Galería de Imágenes</h2>
+                <div class="gallery-grid">
+                    @foreach ($noticia->fotos as $foto)
+                        <figure class="gallery-item">
+                            <a href="{{ $foto->url() }}" data-fancybox="gallery" data-caption="{{ $foto->pie }}">
+                                <img src="{{ $foto->url() }}" loading="lazy"
+                                     alt="{{ filled($foto->pie) ? $foto->pie : 'Imagen de la galería de la noticia' }}"
+                                     onerror="this.onerror=null; this.src='{{ $placeholder }}';" />
+                            </a>
+                            @if (filled($foto->pie))
+                                <figcaption>{{ $foto->pie }}</figcaption>
+                            @endif
+                        </figure>
+                    @endforeach
+                </div>
+            </section>
         @endif
 
-        <div class="credits-box">
+        <section class="credits-box" aria-label="Créditos de la noticia">
             <div><strong>Edición</strong> {{ $noticia->edicion ?: 'N/A' }}</div>
             <div><strong>Redacción</strong> {{ $noticia->redaccion ?: 'N/A' }}</div>
             <div><strong>Fotografía</strong> {{ $noticia->fotografia ?: 'N/A' }}</div>
             <div><strong>Webmaster</strong> {{ $noticia->webmaster ?: 'N/A' }}</div>
-        </div>
+        </section>
+    </article>
 
-        <div class="article-nav">
+    @if ($anterior || $siguiente)
+        <nav class="article-nav" aria-label="Más noticias">
             <div class="article-nav-prev">
                 @if ($anterior)
-                    <a href="{{ route('portal', ['idn' => $anterior->id_noticia]) }}" style="text-decoration: none; display: block;">
-                        <span style="color: var(--primary); font-weight: 600; font-size: 0.9rem; text-transform: uppercase;">&larr; Noticia Anterior</span><br>
-                        <span style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--text-main); font-weight: 600;">{{ $anterior->titulo }}</span>
+                    <a href="{{ route('portal', ['idn' => $anterior->id_noticia]) }}" class="article-nav-link">
+                        <span class="article-nav-label">
+                            @include('partials.icono', ['n' => 'izquierda', 't' => 16])
+                            Noticia Anterior
+                        </span>
+                        <span class="article-nav-title">{{ $anterior->titulo }}</span>
                     </a>
                 @endif
             </div>
             <div class="article-nav-next">
                 @if ($siguiente)
-                    <a href="{{ route('portal', ['idn' => $siguiente->id_noticia]) }}" style="text-decoration: none; display: block;">
-                        <span style="color: var(--primary); font-weight: 600; font-size: 0.9rem; text-transform: uppercase;">Siguiente Noticia &rarr;</span><br>
-                        <span style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--text-main); font-weight: 600;">{{ $siguiente->titulo }}</span>
+                    <a href="{{ route('portal', ['idn' => $siguiente->id_noticia]) }}" class="article-nav-link">
+                        <span class="article-nav-label">
+                            Siguiente Noticia
+                            @include('partials.icono', ['n' => 'derecha', 't' => 16])
+                        </span>
+                        <span class="article-nav-title">{{ $siguiente->titulo }}</span>
                     </a>
                 @endif
             </div>
-        </div>
+        </nav>
+    @endif
     </div>
 @endsection

@@ -11,34 +11,61 @@
 </head>
 <body class="topbar-layout @yield('clase_body')">
 
+    <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+
     <header class="topbar">
         <div class="topbar-container">
             <div class="topbar-header-row">
-                <a href="{{ route('panel') }}" class="topbar-brand" style="text-decoration: none; color: inherit;">
-                    <img src="{{ asset('assets/img/teclogo180.webp') }}" alt="Logo ITL">
-                    <div class="brand-titles">
-                        <h1>Tec Noticias</h1>
-                        <span class="subtitle-desktop">PANEL DE ADMINISTRACIÓN</span>
-                    </div>
+                <a href="{{ route('panel') }}" class="topbar-brand">
+                    <img src="{{ asset('assets/img/teclogo180.webp') }}" alt="Logo del Instituto Tecnológico de La Laguna" width="40" height="40">
+                    <span class="brand-titles">
+                        <span class="brand-name">Tec Noticias</span>
+                        <span class="brand-sub subtitle-desktop">Panel de administración</span>
+                    </span>
                 </a>
                 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="topbar-nav" aria-label="Abrir menú">☰</button>
             </div>
 
             <nav class="topbar-nav" id="topbar-nav" aria-label="Navegación principal">
-                <a href="{{ route('noticias.crear') }}" class="nav-link publish-link {{ request()->routeIs('noticias.*') ? 'active' : '' }}">+ Nueva Noticia</a>
-                <a href="{{ route('panel') }}" class="nav-link {{ request()->routeIs('panel') ? 'active' : '' }}">Noticias</a>
-                <a href="{{ route('acerca') }}" class="nav-link {{ request()->routeIs('acerca') ? 'active' : '' }}">Acerca de</a>
-                <a href="{{ route('portal') }}" target="_blank" rel="noopener" class="nav-link">Abrir Portal ↗</a>
+                <div class="topbar-links">
+                    <a href="{{ route('panel') }}" class="nav-link {{ request()->routeIs('panel') ? 'active' : '' }}" @if (request()->routeIs('panel')) aria-current="page" @endif>
+                        @include('partials.icono', ['n' => 'lista', 't' => 18])
+                        Noticias
+                    </a>
+                    <a href="{{ route('acerca') }}" class="nav-link {{ request()->routeIs('acerca') ? 'active' : '' }}" @if (request()->routeIs('acerca')) aria-current="page" @endif>
+                        @include('partials.icono', ['n' => 'info', 't' => 18])
+                        Acerca de
+                    </a>
+                    <a href="{{ route('portal') }}" target="_blank" rel="noopener" class="nav-link">
+                        @include('partials.icono', ['n' => 'externo', 't' => 18])
+                        Abrir Portal
+                        <span class="sr-only">(se abre en una pestaña nueva)</span>
+                    </a>
+                </div>
 
-                <div class="topbar-mobile-actions">
-                    <select id="theme-selector" class="theme-selector" aria-label="Selector de tema">
-                        <option value="claro">☼ Claro</option>
-                        <option value="oscuro">☾ Oscuro</option>
-                        <option value="auto">⊞ Sistema</option>
-                    </select>
+                <div class="topbar-actions">
+                    <a href="{{ route('noticias.crear') }}" class="nav-link publish-link {{ request()->routeIs('noticias.*') ? 'active' : '' }}" @if (request()->routeIs('noticias.*')) aria-current="page" @endif>
+                        @include('partials.icono', ['n' => 'plus', 't' => 18])
+                        Nueva Noticia
+                    </a>
 
-                    {{-- admin.js pide confirmación y envía #form-logout (el logout de Laravel es POST con CSRF) --}}
-                    <a href="#" id="btn-logout" class="nav-link logout-link" data-form="form-logout">Cerrar sesión</a>
+                    {{-- Área de usuario: tema y cierre de sesión --}}
+                    <div class="topbar-mobile-actions">
+                        <label class="theme-field">
+                            <span class="sr-only">Tema de color</span>
+                            <select id="theme-selector" class="theme-selector" aria-label="Selector de tema">
+                                <option value="claro">☼ Claro</option>
+                                <option value="oscuro">☾ Oscuro</option>
+                                <option value="auto">⊞ Sistema</option>
+                            </select>
+                        </label>
+
+                        {{-- admin.js pide confirmación y envía #form-logout (el logout de Laravel es POST con CSRF) --}}
+                        <a href="#" id="btn-logout" class="nav-link logout-link" data-form="form-logout">
+                            @include('partials.icono', ['n' => 'salir', 't' => 18])
+                            Cerrar sesión
+                        </a>
+                    </div>
                 </div>
             </nav>
         </div>
@@ -74,19 +101,22 @@
     })();
     </script>
 
-    <main class="main-container @yield('clase_main')">
+    <main id="contenido-principal" class="main-container @yield('clase_main')" tabindex="-1">
         @if (session('status'))
-            <div id="aviso-flash" role="status" title="Clic para cerrar" style="background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; padding: 12px 15px; border-radius: 6px; margin-bottom: 20px; font-weight: 500;">
-                {{ session('status') }}
+            <div id="aviso-flash" class="alert alert-success" role="status" title="Clic para cerrar">
+                @include('partials.icono', ['n' => 'check'])
+                <span>{{ session('status') }}</span>
             </div>
         @endif
 
         @yield('contenido')
     </main>
 
-    <footer class="main-footer" style="text-align: center; padding: 40px 20px 20px 20px; margin-top: auto; color: #ffffff; font-size: 0.85rem; background-color: #1e3a8a; border-top: 1px solid #e5e7eb;">
-        <p>&copy; {{ date('Y') }} Tec Noticias &middot; Instituto Tecnol&oacute;gico de La Laguna. Todos los derechos reservados.</p>
-        <p style="margin-top: 6px; font-size: 0.75rem; color: #bfdbfe;">Plataforma Tec Noticias v2.0</p>
+    <footer class="main-footer">
+        <div class="main-footer-inner">
+            <p>&copy; {{ date('Y') }} Tec Noticias &middot; Instituto Tecnol&oacute;gico de La Laguna. Todos los derechos reservados.</p>
+            <p class="footer-version">Plataforma Tec Noticias v2.0</p>
+        </div>
     </footer>
 
     {{-- Librerías que admin.js necesita antes de cargarse (p. ej. TinyMCE) --}}

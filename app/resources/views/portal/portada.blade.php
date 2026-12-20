@@ -1,40 +1,53 @@
 @extends('portal.layout')
 
 @section('contenido')
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px;">
-        <h2 class="serif-title" style="font-size: 1.8rem; margin: 0;">Últimas Publicaciones</h2>
+    <section class="portal-hero">
+        <div>
+            <span class="eyebrow">Noticias institucionales</span>
+            <h1 class="portal-title">Últimas Publicaciones</h1>
+        </div>
         @auth
-            <a href="{{ route('panel') }}" class="btn-primary" style="text-decoration: none; font-size: 0.85rem; height: 36px; display: inline-flex; align-items: center;">Ir al Panel Admin</a>
+            <a href="{{ route('panel') }}" class="btn-secondary btn-sm">
+                @include('partials.icono', ['n' => 'lista', 't' => 16])
+                Ir al Panel Admin
+            </a>
         @endauth
-    </div>
+    </section>
 
-    <div class="public-search-bar">
-        <div class="search-group" style="flex: 2; min-width: 200px;">
+    <section class="public-search-bar" role="search" aria-label="Buscar noticias">
+        <div class="field field-search">
             <label for="buscar_texto">Buscar palabra clave:</label>
-            <input type="text" id="buscar_texto" placeholder="Ej. Eventos, Ingeniería..." autocomplete="off" maxlength="100" />
+            <div class="input-icon">
+                @include('partials.icono', ['n' => 'buscar', 't' => 18])
+                <input type="text" id="buscar_texto" placeholder="Ej. Eventos, Ingeniería..." autocomplete="off" maxlength="100" />
+            </div>
         </div>
 
-        <div class="search-group" style="flex: 1; min-width: 130px;">
+        <div class="field">
             <label for="buscar_desde">Desde (Día exacto o inicio):</label>
             <input type="date" id="buscar_desde" />
         </div>
 
-        <div class="search-group" style="flex: 1; min-width: 130px;">
+        <div class="field">
             <label for="buscar_hasta">Hasta (Opcional):</label>
             <input type="date" id="buscar_hasta" disabled />
         </div>
 
-        <div class="search-group" style="display: flex; flex-direction: row; gap: 10px; align-items: center;">
-            <button type="button" class="btn-primary" id="btn_buscar" style="padding: 10px 20px;">Buscar</button>
-            <button type="button" class="btn-light" id="btn_limpiar" style="padding: 10px 20px; border: 1px solid #d1d5db;">Limpiar</button>
+        <div class="search-actions">
+            <button type="button" class="btn-primary" id="btn_buscar">
+                @include('partials.icono', ['n' => 'buscar', 't' => 18])
+                Buscar
+            </button>
+            <button type="button" class="btn-light" id="btn_limpiar">Limpiar</button>
         </div>
-    </div>
+    </section>
 
-    <div class="news-grid" id="public_infinite_scroll" data-url="{{ route('portal.buscar') }}">
+    {{-- La primera tarjeta se muestra destacada (solo CSS) --}}
+    <div class="news-grid" id="public_infinite_scroll" data-url="{{ route('portal.buscar') }}" aria-live="polite">
         @forelse ($noticias as $noticia)
             @include('portal.partials.tarjeta')
         @empty
-            <div class="portal-mensaje" style="grid-column: 1 / -1; text-align: center; padding: 20px; color: #6b7280;">Aún no hay noticias publicadas.</div>
+            <div class="portal-mensaje">Aún no hay noticias publicadas.</div>
         @endforelse
     </div>
 @endsection
